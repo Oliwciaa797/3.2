@@ -142,7 +142,11 @@ public static class NoteStorage
 
             if (!string.IsNullOrWhiteSpace(note.Content))
             {
-                sb.AppendLine(note.Content.Trim());
+                string normalizedContent = note.Content.Trim()
+                    .Replace("\r\n", "\n")
+                    .Replace("\r", "\n")
+                    .Replace("\n", Environment.NewLine);
+                sb.AppendLine(normalizedContent);
             }
 
             if (i < orderedNotes.Count - 1)
