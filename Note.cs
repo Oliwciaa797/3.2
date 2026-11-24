@@ -67,3 +67,4 @@ public class Note : INotifyPropertyChanged
         return true;
     }
 }
+
