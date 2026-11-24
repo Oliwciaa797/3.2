@@ -74,7 +74,12 @@ public partial class MainWindow : Window
             _selectedNote.Content = content;
             _selectedNote.UpdatedAt = DateTime.Now;
 
-            StatusTextBlock.Text = $"Zaktualizowano notatkę: \"{title}\" ({DateTime.Now:HH:mm:ss})";
+            // Przenosimy na początek listy (najnowsza notatka na górze)
+            _notes.Remove(_selectedNote);
+            _notes.Insert(0, _selectedNote);
+            NotesListBox.SelectedItem = _selectedNote;
+
+            StatusTextBlock.Text = $"Zaktualizowano: \"{title}\" ({DateTime.Now:yyyy-MM-dd HH:mm})";
         }
         else
         {
@@ -85,17 +90,18 @@ public partial class MainWindow : Window
                 UpdatedAt = DateTime.Now
             };
 
-            _notes.Add(newNote);
+            // Wstawiamy na początek (najnowsza notatka na górze)
+            _notes.Insert(0, newNote);
             _selectedNote = newNote;
             NotesListBox.SelectedItem = newNote;
 
-            StatusTextBlock.Text = $"Zapisano nową notatkę: \"{title}\" ({DateTime.Now:HH:mm:ss})";
+            StatusTextBlock.Text = $"Zapisano: \"{title}\" ({DateTime.Now:yyyy-MM-dd HH:mm})";
         }
 
         try
         {
             NoteStorage.SaveNotes(_notes);
-            StatusTextBlock.Text += $" -> zapisano w pliku {Path.GetFileName(NoteStorage.FilePath)}";
+            StatusTextBlock.Text += $" -> {Path.GetFileName(NoteStorage.FilePath)}";
         }
         catch (Exception ex)
         {

@@ -50,7 +50,7 @@ public class Note : INotifyPropertyChanged
 
     public string DisplayTitle => string.IsNullOrWhiteSpace(Title) ? "(Bez tytułu)" : Title;
 
-    public string FormattedDate => UpdatedAt.ToString("yyyy-MM-dd HH:mm:ss");
+    public string FormattedDate => UpdatedAt.ToString("yyyy-MM-dd HH:mm");
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -67,4 +67,3 @@ public class Note : INotifyPropertyChanged
         return true;
     }
 }
-
