@@ -162,7 +162,7 @@ public static class NoteStorage
             Directory.CreateDirectory(directory);
         }
 
-        // Zapis z zachowaniem polskich znaków (UTF-8 bez BOM)
-        File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
+        git add .
+git commit -m "wlasna reka: obsluga bledu zapisu"
     }
 }
