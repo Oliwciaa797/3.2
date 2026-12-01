@@ -1,13 +1,8 @@
-## 2026-11-24 15:20 — pomysł na projekt
-minutnik z historią sesji
+Notatki zapisuj do jednego pliku notatki.md w folderze projektu.
+Format wpisu:
 
-## 2026-11-24 15:20 — Zakupy
-mleko chelb
+## 2026-09-08 14:32 — Tytuł notatki
+treść notatki, może mieć kilka linii
 
-## 2026-09-08 14:32 — Zakupy
-mleko
-chleb
-
-## 2026-09-07 09:15 — Pomysł na projekt
-minutnik z historią sesji
-.
+Między wpisami pusta linia. Najnowsza notatka na górze pliku.
+Polskie znaki mają zostać polskimi znakami.
